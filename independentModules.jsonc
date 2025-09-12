@@ -1,0 +1,70 @@
+{
+  "$schema": "node_modules/eslint-plugin-project-structure/independentModules.schema.json",
+  "modules": [
+    {
+      "name": "App folder",
+      "pattern": "src/app/**",
+      "allowImportsFrom": [
+        "src/styles/globals.css",
+        "{sharedImports}", // ✅ shared only
+        "src/features/**", // App can import features
+      ],
+    },
+
+    {
+      "name": "Features",
+      "pattern": "src/features/**",
+      "allowImportsFrom": [
+        "{family_3}/**", // only same feature family
+        "{sharedImports}", // and shared
+      ],
+      "errorMessage": "🔥 A feature may only import items from shared folders and its own family. Importing items from another feature is prohibited. 🔥",
+    },
+
+    {
+      "name": "Permissions file",
+      "pattern": "src/shared/lib/permissions.ts",
+      "allowImportsFrom": ["src/features/**/db/**"],
+      "errorMessage": "🔥 The permission file may only import items from `src/features/**/db/**` 🔥",
+    },
+
+    {
+      "name": "Shared",
+      "pattern": [
+        "src/shared/components/**",
+        "src/shared/data/**",
+        "src/shared/prisma/**",
+        "src/shared/hooks/**",
+        "src/shared/lib/**",
+        "src/shared/server/**",
+        "src/shared/types/**",
+      ],
+      "allowImportsFrom": [
+        "{sharedImports}", // shared can only import shared
+      ],
+      "errorMessage": "🔥 Shared folders are not allowed to import items from the `features` and `app` folders. 🔥",
+    },
+
+    // All other files (catch-all)
+    {
+      "name": "Unknown files",
+      "pattern": [["src/**", "!src/tasks/*", "!src/*"]],
+      "allowImportsFrom": [],
+      "allowExternalImports": false,
+      "errorMessage": "🔥 This file is not specified as an independent module in `independentModules.jsonc`. 🔥",
+    },
+  ],
+
+  // ✅ FIXED: only allow "shared" dirs here
+  "reusableImportPatterns": {
+    "sharedImports": [
+      "src/shared/components/**",
+      "src/shared/data/**",
+      "src/shared/prisma/**",
+      "src/shared/hooks/**",
+      "src/shared/lib/**",
+      "src/shared/server/**",
+      "src/shared/types/**",
+    ],
+  },
+}
