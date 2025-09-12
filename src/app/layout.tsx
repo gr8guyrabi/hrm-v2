@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Provider } from 'react-redux';
 import '@/styles/globals.css';
-import { ThemeProvider } from '@/shared/components/theme-provider';
+import { ThemeProvider } from '@/context/ThemeProvider';
+import { store } from '@/store';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -47,18 +49,20 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          //   enableSystem={false}
-          disableTransitionOnChange
-          value={{
-            light: 'light',
-            dark: 'dark',
-          }}
-        >
-          {children}
-        </ThemeProvider>
+        <Provider store={store}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            //   enableSystem={false}
+            disableTransitionOnChange
+            value={{
+              light: 'light',
+              dark: 'dark',
+            }}
+          >
+            {children}
+          </ThemeProvider>
+        </Provider>
       </body>
     </html>
   );

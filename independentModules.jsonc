@@ -8,6 +8,9 @@
         "src/styles/globals.css",
         "{sharedImports}", // ✅ shared only
         "src/features/**", // App can import features
+        "src/store/**",
+        "src/prisma/**",
+        "src/context/**",
       ],
     },
 
@@ -33,7 +36,6 @@
       "pattern": [
         "src/shared/components/**",
         "src/shared/data/**",
-        "src/shared/prisma/**",
         "src/shared/hooks/**",
         "src/shared/lib/**",
         "src/shared/server/**",
@@ -45,10 +47,37 @@
       "errorMessage": "🔥 Shared folders are not allowed to import items from the `features` and `app` folders. 🔥",
     },
 
+    {
+      "name": "Store",
+      "pattern": "src/store/**",
+      "allowImportsFrom": [
+        "{sharedImports}", // shared code
+        "src/features/**", // features if needed
+      ],
+      "allowExternalImports": true,
+      "errorMessage": "🔥 Store files can only import from shared, features, or npm packages 🔥",
+    },
+
+    {
+      "name": "Prisma",
+      "pattern": "src/prisma/**",
+      "allowImportsFrom": [],
+      "allowExternalImports": true,
+      "errorMessage": "🔥 Prisma files can only import npm packages 🔥",
+    },
+
+    {
+      "name": "Context",
+      "pattern": "src/context/**",
+      "allowImportsFrom": [],
+      "allowExternalImports": true,
+      "errorMessage": "🔥 Context files can only import from npm packages 🔥",
+    },
+
     // All other files (catch-all)
     {
       "name": "Unknown files",
-      "pattern": [["src/**", "!src/tasks/*", "!src/*"]],
+      "pattern": [["src/**", "!src/tasks/*"]],
       "allowImportsFrom": [],
       "allowExternalImports": false,
       "errorMessage": "🔥 This file is not specified as an independent module in `independentModules.jsonc`. 🔥",
@@ -60,7 +89,6 @@
     "sharedImports": [
       "src/shared/components/**",
       "src/shared/data/**",
-      "src/shared/prisma/**",
       "src/shared/hooks/**",
       "src/shared/lib/**",
       "src/shared/server/**",
