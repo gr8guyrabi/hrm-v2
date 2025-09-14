@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { Provider } from 'react-redux';
 import '@/styles/globals.css';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { store } from '@/store';
+import { queryClient } from '@/shared/lib/reactQueryClient';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -49,20 +52,23 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
-        <Provider store={store}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            //   enableSystem={false}
-            disableTransitionOnChange
-            value={{
-              light: 'light',
-              dark: 'dark',
-            }}
-          >
-            {children}
-          </ThemeProvider>
-        </Provider>
+        <QueryClientProvider client={queryClient}>
+          <Provider store={store}>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="light"
+              //   enableSystem={false}
+              disableTransitionOnChange
+              value={{
+                light: 'light',
+                dark: 'dark',
+              }}
+            >
+              {children}
+            </ThemeProvider>
+            <ReactQueryDevtools initialIsOpen={false} />
+          </Provider>
+        </QueryClientProvider>
       </body>
     </html>
   );

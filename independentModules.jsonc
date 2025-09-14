@@ -9,7 +9,6 @@
         "{sharedImports}", // ✅ shared only
         "src/features/**", // App can import features
         "src/store/**",
-        "src/prisma/**",
         "src/context/**",
       ],
     },
@@ -20,6 +19,7 @@
       "allowImportsFrom": [
         "{family_3}/**", // only same feature family
         "{sharedImports}", // and shared
+        "src/prisma/**",
       ],
       "errorMessage": "🔥 A feature may only import items from shared folders and its own family. Importing items from another feature is prohibited. 🔥",
     },
