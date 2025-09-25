@@ -14,7 +14,7 @@ const extendedConfigs = compat.extends(
   'next/typescript',
   'plugin:@typescript-eslint/recommended',
   'plugin:react/recommended',
-  'plugin:react-hooks/recommended'
+  'plugin:react-hooks/recommended',
 );
 
 const esLintConfig = [
@@ -33,10 +33,6 @@ const esLintConfig = [
       },
     },
     plugins: {
-      '@typescript-eslint': (await import('@typescript-eslint/eslint-plugin'))
-        .default,
-      react: (await import('eslint-plugin-react')).default,
-      'react-hooks': (await import('eslint-plugin-react-hooks')).default,
       prettier: (await import('eslint-plugin-prettier')).default,
       'unused-imports': (await import('eslint-plugin-unused-imports')).default,
       'project-structure': (await import('eslint-plugin-project-structure'))
@@ -44,7 +40,12 @@ const esLintConfig = [
     },
     rules: {
       'comma-dangle': ['warn', 'only-multiline'],
-      'prettier/prettier': 'error',
+      'prettier/prettier': [
+        'error',
+        {
+          endOfLine: 'auto',
+        },
+      ],
 
       'no-unused-vars': 'off',
       'react/react-in-jsx-scope': 'off',

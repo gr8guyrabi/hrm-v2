@@ -17,7 +17,7 @@
       "name": "Features",
       "pattern": "src/features/**",
       "allowImportsFrom": [
-        "{family_3}/**", // only same feature family
+        "{featuresImports}", // only same feature family
         "{sharedImports}", // and shared
         "src/prisma/**",
       ],
@@ -40,6 +40,7 @@
         "src/shared/lib/**",
         "src/shared/server/**",
         "src/shared/types/**",
+        "src/shared/validationSchema/**",
       ],
       "allowImportsFrom": [
         "{sharedImports}", // shared can only import shared
@@ -69,7 +70,11 @@
     {
       "name": "Context",
       "pattern": "src/context/**",
-      "allowImportsFrom": [],
+      "allowImportsFrom": [
+        "{contextImports}",
+        "src/store/**",
+        "{sharedImports}",
+      ],
       "allowExternalImports": true,
       "errorMessage": "🔥 Context files can only import from npm packages 🔥",
     },
@@ -77,7 +82,7 @@
     // All other files (catch-all)
     {
       "name": "Unknown files",
-      "pattern": [["src/**", "!src/tasks/*"]],
+      "pattern": [["src/**", "!src/tasks/*", "middleware.ts"]],
       "allowImportsFrom": [],
       "allowExternalImports": false,
       "errorMessage": "🔥 This file is not specified as an independent module in `independentModules.jsonc`. 🔥",
@@ -93,6 +98,9 @@
       "src/shared/lib/**",
       "src/shared/server/**",
       "src/shared/types/**",
+      "src/shared/validationSchema/**",
     ],
+    "contextImports": ["src/context/**"],
+    "featuresImports": ["src/features/**"],
   },
 }

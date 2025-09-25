@@ -14,6 +14,20 @@ pnpm dev
 bun dev
 ```
 
+## Installation
+
+- Download/Install [Docker](https://www.docker.com/products/docker-desktop/)
+- Run `docker compose up`
+
+- execute `docker exec -it arhantsqlpreview bash` (works with gitbash)
+- execute `/opt/mssql-tools18/bin/sqlcmd -S host.docker.internal,1433 -U sa -P 'ArhAnt2025' -C` login in to docker
+  - `CREATE DATABASE arhanthrmdb` -- (ENTER)
+  - `GO` -- (ENTER)
+
+- `yarn prisma:generate` or `npm run prisma:generate` -- generate prisma file.
+- `yarn prisma:migrate` or `npm run prisma:migrate` -- migrate model to database.
+- `yarn prisma:seed` or `npm run prisma:seed` -- seed database with user and role.
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.

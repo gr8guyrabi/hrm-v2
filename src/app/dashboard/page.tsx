@@ -1,3 +1,6 @@
+'use client';
+
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { AppSidebar } from '@/shared/components/app-sidebar';
 import { ChartAreaInteractive } from '@/shared/components/chart-area-interactive';
 import { DataTable } from '@/shared/components/data-table';
@@ -6,8 +9,14 @@ import { SiteHeader } from '@/shared/components/site-header';
 import { SidebarInset, SidebarProvider } from '@/shared/components/ui/sidebar';
 
 import data from '@/shared/data/dashboardData.json';
+import { redirect } from 'next/navigation';
 
-export default function Page() {
+export default function Dashboard() {
+  const { user, isLoading, logout } = useAuth();
+
+  if (isLoading) return <p>Loading...</p>;
+  if (!user) return redirect('/login');
+
   return (
     <SidebarProvider
       style={
@@ -19,7 +28,7 @@ export default function Page() {
     >
       <AppSidebar variant="inset" />
       <SidebarInset>
-        <SiteHeader />
+        <SiteHeader user={user} logout={logout} />
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">
             <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">

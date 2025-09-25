@@ -6,14 +6,14 @@ export async function POST(req: NextRequest) {
   const data = await login({ email, password });
   if (data.success && data.data) {
     const response = NextResponse.json(data);
-
     // Set HttpOnly cookie
     response.cookies.set({
-      name: 'token',
+      name: `${process.env.COOKIE_NAME}`,
       value: data.data.token,
       httpOnly: true,
       path: '/',
       maxAge: 60 * 60, // 1 hour
+      sameSite: 'lax',
     });
 
     return response;

@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
   if (!token) return NextResponse.json({ success: false, data: null });
 
   try {
-    const decoded: { id: string } = jwt.verify(token, JWT_SECRET) as {
-      id: string;
+    const decoded: { id: number } = jwt.verify(token, JWT_SECRET) as {
+      id: number;
     };
     const user = await findUserById(decoded.id);
     if (!user) return NextResponse.json({ success: false, data: null });
